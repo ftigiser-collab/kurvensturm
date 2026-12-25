@@ -32,7 +32,7 @@ $('weg').onclick = e => { const b = e.target.closest('button'); if (!b || b.disa
 const foeP = seg('foe', () => save.frei.foe, k => { save.frei.foe = +k; store() });
 seg('art', () => save.art, k => { save.art = k; store(); menuUi(); demo() }); seg('fac', () => save.fac, k => { save.fac = +k; pick = C().st; store(); menuUi(); demo() });
 for (const [id, k] of [['mod', 'mod'], ['map', 'map'], ['wet', 'wet'], ['len', 'len'], ['ars', 'ars']]) seg(id, () => save.frei[k], v => { save.frei[k] = v; store(); if (k === 'map' || k === 'wet') demo() }); seg('dif', () => save.frei.dif, v => { save.frei.dif = +v; store() });
-const atl = p => ['u', 'm', 'n', 'a' + p.f[0], 'a' + p.f[1], ...(KS.MAPS[p.map].sea ? ['s'] : [])];
+const atl = p => ['u', 'm', 'm2', 'n', 'a' + p.f[0], 'a' + p.f[1], ...(KS.MAPS[p.map].sea ? ['s'] : [])];
 // Vorführgefecht hinter dem Menü
 let demoN = 0; async function demo() { const n = ++demoN, c = mission(), p = plan(c), D = { inc: 1, think: 1.6, sloppy: 0 }; const f = p.f; try { await KS.need(atl(p)) } catch (e) { return fail() } if (n !== demoN || mode !== 'menu') return; V.demo = 1; V.sites = null; inset(); const s = new KS.Sim({ ...p, mode: 'sturm', L: 200, deck: [KS.foeDeck(f[0], 11, p.map && !!KS.MAPS[p.map].sea, 9).filter(i => 'TK'.includes(A[i].role)), KS.foeDeck(f[1], 11, false, 6)], ai: [D, D], inc: [1.7, 1.3], hq: [9, 9], money: [700, 400] }); V.setMap(p.map, p.wet, 200, s, ['a' + f[0], 'a' + f[1]]); for (let i = 0; i < 420; i++) s.step(1 / 30); s.ev.length = 0; sim = s; V.setSim(s); V.auto = true; V.follow = null; V.cx = 40; prog(1) }
 const fail = () => { $('fail').hidden = false; $('fail').textContent = 'Die Bilder ließen sich nicht laden. Bitte Verbindung prüfen und die Seite neu öffnen.' };
@@ -93,7 +93,7 @@ $('bReset').onclick = () => { if (!rs) { rs = 1; $('bReset').textContent = `${KS
 
 // ================= Hangar: freischalten, ausbauen, Geschwader zusammenstellen
 let hTab = 'm', hSel = null, hSea = 0, hSwap = 0; const pips = (n, m = 5) => `<span class="pips" aria-label="Stufe ${n} von ${m}">${Array.from({ length: m }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
-async function hOpen() { show('hangar'); const f = save.fac; const c = mission(); hSea = KS.MAPS[c.map].sea ? 1 : 0; if (!hSel || A[hSel].t !== f) hSel = deck(c)[0] || owned(f)[0]; hTab = 'm'; hTabP(); hUi(); try { await KS.need(['u', 'm', 's', 'n', 'a' + f]) } catch (e) { fail() } }
+async function hOpen() { show('hangar'); const f = save.fac; const c = mission(); hSea = KS.MAPS[c.map].sea ? 1 : 0; if (!hSel || A[hSel].t !== f) hSel = deck(c)[0] || owned(f)[0]; hTab = 'm'; hTabP(); hUi(); try { await KS.need(['u', 'm', 'm2', 's', 'n', 'a' + f]) } catch (e) { fail() } }
 const hTabP = seg('hTab', () => hTab, k => { hTab = k; hUi(); $('hList').scrollTop = 0 });
 function hDeck() { const c = mission(); return deck({ ...c }) }
 function hUi() { const f = save.fac, S = C(), c = mission(), D = hDeck(), free = !isC() && save.frei.ars === 'all'; $('hSold2').textContent = `${fmt(S.sold)} Sold`; const a = A[hSel], own = S.own[hSel], can = a.st <= S.st, lv = own || (free ? 2 : 0), n = slots(c), inD = D.includes(hSel), sea = !!KS.MAPS[c.map].sea; const ld = a.load || [], frei = free ? ld.length : KS.loads(a, Math.max(1, lv)), cur = Math.min(save.load[hSel] || 0, ld.length - 1), up = own && own < KS.LV.max ? KS.upCost(a, own) : 0, l = ld[cur];

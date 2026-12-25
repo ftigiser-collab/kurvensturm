@@ -33,10 +33,12 @@ KS.W = {
   hrock:  { r: 42, cd: 6, n: 6, acc: 1, d: [42, 75, 42, 0], proj: 'rocket', v: 52, sp: 3.4, spread: 4, salvo: .13 },
   atgm:   { r: 56, cd: 5.5, n: 1, acc: .92, d: [50, 330, 420, 130], proj: 'atgm', v: 44, sp: 2.4, pref: 'h' },
   aam:    { r: 105, cd: 2.6, n: 1, acc: .92, d: [0, 0, 0, 300], proj: 'sam', v: 85, air: 1 },
-  bofors: { r: 90, cd: 1.1, n: 1, acc: 1, d: [48, 70, 40, 0], proj: 'shell', v: 120, sp: 3.6, spread: 3 },
+  bofors: { r: 90, cd: 3.4, n: 4, salvo: .17, acc: 1, d: [50, 72, 42, 0], proj: 'shell', v: 120, sp: 3.6, spread: 3.4 },
+  gat25:  { r: 90, cd: 3.8, n: 34, acc: 1, d: [11, 12, 3, 0], sp: 1.9 },
   how105: { r: 90, cd: 5.5, n: 1, acc: 1, d: [110, 240, 200, 0], proj: 'shell', v: 105, sp: 8, spread: 2.5 },
   strafe: { r: 60, cd: 9, n: 1, acc: 1, d: [58, 150, 130, 0], sp: 2.4 },
   bombs:  { r: 60, cd: 9, n: 1, acc: 1, d: [150, 260, 210, 0], sp: 9 },
+  napalm: { r: 60, cd: 9, n: 1, acc: 1, d: [70, 110, 60, 0], sp: 5, fire: 5 },
   rockets:{ r: 60, cd: 9, n: 1, acc: 1, d: [60, 105, 70, 0], sp: 4.6 },
   cluster:{ r: 60, cd: 9, n: 1, acc: 1, d: [52, 70, 48, 0], sp: 4.4 },
   // Schiffe
@@ -56,8 +58,8 @@ KS.W = {
 
 // Truppen am Boden: cl i Infanterie, l leicht, h gepanzert. val = Kopfgeld, len in Metern
 KS.U = {
-  rifle:  { name: 'Schützen', cl: 'i', hp: 100, sp: 4.2, w: ['rifle'], k: 1, val: 14, m: 'rifle' },
-  mg:     { name: 'MG', cl: 'i', hp: 105, sp: 3.8, w: ['mg'], k: 1, val: 18, m: 'mg' },
+  rifle:  { name: 'Schützen', gr: 2, cl: 'i', hp: 100, sp: 4.2, w: ['rifle'], k: 1, val: 14, m: 'rifle' },
+  mg:     { name: 'MG', gr: 1, cl: 'i', hp: 105, sp: 3.8, w: ['mg'], k: 1, val: 18, m: 'mg' },
   at:     { name: 'Panzerabwehr', cl: 'i', hp: 95, sp: 3.9, w: ['rpg', 'carb'], k: 1, val: 20, m: 'tube' },
   aa:     { name: 'Flugabwehr', cl: 'i', hp: 95, sp: 3.9, w: ['manpad', 'carb'], k: 1, val: 20, m: 'tube' },
   sniper: { name: 'Scharfschützen', cl: 'i', hp: 80, sp: 3.9, w: ['sniper'], k: 1, val: 24, m: 'sniper' },
@@ -114,7 +116,7 @@ KS.A = {
   cru0: { t: 0, name: 'Tomahawk', role: 'S', st: 10, cost: 380, turn: 36, w: ['cruise'], act: 'cruise', txt: 'Marschflugkörper. Ein einziger, sehr schwerer Treffer auf das wertvollste Ziel.' },
   sub0: { t: 0, name: 'U-Boot', role: 'S', st: 10, cost: 360, turn: 44, w: ['torp'], act: 'sub', txt: 'Taucht vor der Küste auf und schießt zwei Torpedos auf die gegnerische Hafenbasis.' },
   usv0: { t: 0, name: 'Brander', role: 'S', st: 10, cost: 230, turn: 36, w: ['brand'], act: 'usv', txt: 'Drei unbemannte Sprengboote rasen auf gegnerische Boote zu, sonst auf die Hafenbasis.' },
-  spectre: { t: 0, name: 'Spectre', role: 'F', st: 11, hp: 680, sp: 58, cost: 720, turn: 48, fl: 2, w: ['bofors', 'how105'], act: 'orbit', stay: 20, txt: 'Kreist über der Front und feuert zur Seite. Hilflos gegen Jäger.' },
+  spectre: { t: 0, name: 'Spectre', role: 'F', st: 11, hp: 680, sp: 58, cost: 720, turn: 48, fl: 2, w: ['gat25', 'bofors', 'how105'], act: 'orbit', stay: 20, txt: 'Kreist über der Front: Gatling, Schnellfeuerkanone und Haubitze. Hilflos gegen Jäger.' },
   // ---- Karsk
   hoplite: { t: 1, name: 'Hoplite', role: 'T', st: 0, hp: 250, sp: 44, cost: 170, turn: 12, fl: 1, R: 7, load: [{ n: 'Stoßtrupp', g: { rifle: 4, mg: 1, medic: 1 } }, { n: 'Panzerjäger', g: { at: 3, rifle: 3 }, c: 20 }, { n: 'Fliegerfäuste', g: { aa: 3, rifle: 3 }, c: 25 }], txt: 'Alter, zäher Kleintransporter.' },
   helix: { t: 1, name: 'Helix', role: 'T', st: 0, hp: 440, sp: 44, cost: 270, turn: 16, fl: 1, R: 8, w: ['door'], load: [{ n: 'Stoßtrupp', g: { rifle: 5, mg: 2, medic: 1 } }, { n: 'Panzerjäger', g: { at: 4, rifle: 3, medic: 1 }, c: 30 }, { n: 'Geländewagen am Haken', v: ['jeep'], sling: 1, c: 60 }], txt: 'Zwei Rotoren übereinander, kein Heckrotor. Zäh und zuverlässig.' },
@@ -129,7 +131,7 @@ KS.A = {
   fulcrum: { t: 1, name: 'Fulcrum', role: 'F', st: 3, hp: 350, sp: 105, cost: 320, turn: 28, fl: 2, w: ['aam'], act: 'cap', stay: 24, ammo: 4, txt: 'Jagdflugzeug. Räumt den Luftraum über der Front.' },
   halo: { t: 1, name: 'Halo', role: 'T', st: 7, hp: 980, sp: 36, cost: 740, turn: 36, fl: 2, R: 16, load: [{ n: 'Radpanzer + Trupp', g: { rifle: 6, medic: 1 }, v: ['apc'] }, { n: 'Panzer', g: { rifle: 3 }, v: ['tank'], c: 60 }, { n: 'Zwei Flakpanzer', v: ['flak', 'flak'], c: 30 }], txt: 'Der größte Hubschrauber im Spiel. Schluckt einen ganzen Panzer.' },
   lcac1: { t: 1, name: 'Zubr', role: 'S', st: 7, hp: 820, sp: 25, cost: 640, turn: 38, R: 11, act: 'boot', load: [{ n: 'Zwei Radpanzer', v: ['apc', 'apc'] }, { n: 'Panzer + Flakpanzer', v: ['tank', 'flak'], c: 20 }], txt: 'Luftkissenboot. Fährt direkt auf den Strand und bringt schweres Gerät.' },
-  fencer: { t: 1, name: 'Fencer', role: 'F', st: 6, hp: 420, sp: 98, cost: 480, turn: 36, fl: 2, w: ['bombs'], act: 'bomb', nb: 4, txt: 'Bomber. Vier schwere Bomben in einer Reihe.' },
+  fencer: { t: 1, name: 'Fencer', role: 'F', st: 6, hp: 420, sp: 98, cost: 480, turn: 36, fl: 2, w: ['bombs'], act: 'bomb', nap: 1, txt: 'Bomber. Legt einen Feuerteppich quer über die Front.' },
   fencerf: { t: 1, name: 'Fencer-F', role: 'F', st: 8, hp: 440, sp: 94, cost: 280, turn: 34, fl: 2, act: 'jam', stay: 20, txt: 'Störjet auf Basis der Fencer. Solange er kreist, ist die gegnerische Flugabwehr unter ihm blind.' },
   geist: { t: 1, name: 'Geist', role: 'K', st: 8, hp: 420, sp: 50, cost: 560, turn: 31, fl: 2, R: 9, w: ['chain', 'hrock'], stay: 34, stl: 0.52, txt: 'Schwarzer Tarnhubschrauber mit Koaxialrotor. Die Flugabwehr erfasst ihn erst auf halbe Entfernung.' },
   candid: { t: 1, name: 'Candid', role: 'F', st: 9, hp: 760, sp: 70, cost: 700, turn: 42, fl: 2, act: 'drop', load: [{ n: 'Luftlandepanzer + Trupp', g: { rifle: 5, at: 2 }, v: ['apc'] }, { n: 'Fallschirmjäger', g: { rifle: 11, mg: 3, at: 3, medic: 1 }, c: -30 }], txt: 'Vierstrahliger Transporter. Wirft gepanzerte Fahrzeuge am Fallschirm ab.' },
@@ -165,6 +167,8 @@ KS.A = {
 for (const k in KS.A) KS.A[k].id = k;
 KS.fleet = t => Object.values(KS.A).filter(a => a.t === t);
 KS.heads = l => l ? Object.entries(l.g || {}).reduce((s, [k, n]) => s + n * KS.U[k].k, 0) + (l.v || []).reduce((s, v) => s + KS.U[v].k, 0) : 0;
+// Schadensfaktor: kleiner heißt längere Gefechte
+KS.TTK = { boden: .74, luft: .86, bau: .92, hq: 1 };
 KS.MAXD = 11;        // Plätze im Geschwader, dazu kommt die FOB
 // Freie Ladungen je Stufe: zwei von Anfang an, mit jeder Stufe eine mehr
 KS.loads = (a, lv) => Math.min((a.load || []).length, lv + 1);
@@ -191,7 +195,7 @@ KS.FOBK = ['moerser', 'flak', 'pad', 'werfer', 'drohne'];
 KS.NACH = { cost: [140, 220, 320, 440, 580], add: 4.2, base: 15 };
 
 // Feinabgleich der Fraktionen über das Einkommen
-KS.EVEN = [[1.1, 1.07, .84], [1.07, .99, .96]]; // Land, Küste
+KS.EVEN = [[1.07, 1.02, .92], [1.12, 1, .9]]; // Land, Küste
 // Dauerhafter Ausbau der Heimatbasis im Hangar
 KS.HEIM = {
   hq: { name: 'Hauptbasis', txt: 'Mehr Trefferpunkte für die Hauptbasis', eff: l => `+${l * 12} %`, max: 5, cost: [120, 200, 300, 420, 560] },

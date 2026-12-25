@@ -8,7 +8,8 @@
 - **Linie:** Links deine Hauptbasis, rechts die gegnerische. Beide schicken laufend Einheiten los, die bis zur anderen Seite durchbrechen müssen.
 - **Anlanden:** Truppen kommen aus der Luft: Landung, Außenlast oder Fallschirm. Landezone ist deine Hauptbasis, mit FOB die FOB.
 - **FOB:** Auf einem von fünf Plätzen absetzen, sobald die eigene Truppe so weit vorn ist. Der Weg wird kürzer, Leute in der Nähe sind besser geschützt. Module: Mörser, Flak, Helipad, Werfer, Drohne. Zwei Module passen sofort, alle nach dem Ausbau, jedes hat zwei Stufen. Verlegen bringt 40 % der Kosten zurück.
-- **Verwundete:** Etwa die Hälfte der Ausgeschalteten ist nur verwundet. Sanitäter richten sie auf, der Rettungshubschrauber holt sie ab und bringt Geld.
+- **Verwundete:** Etwa die Hälfte der Ausgeschalteten ist nur verwundet. Sanitäter laufen hin, werfen Rauch und beleben sie in vier Sekunden wieder. Der Rettungshubschrauber holt sie ab und bringt Geld.
+- **Granaten:** Schützen und MG-Schützen werfen ab und zu Splitter-, Brand-, Blend- oder Rauchgranaten. Im Rauch trifft man deutlich schlechter. Angeschlagene Panzer nebeln sich einmal ein.
 - **Befehl:** Vorrücken oder Halten. **Nachschub** erhöht das Einkommen im Gefecht.
 
 ## Kampagne und freies Spiel
@@ -35,7 +36,7 @@ Reines HTML und JavaScript ohne Build-Schritt.
 
 | Datei | Inhalt |
 |---|---|
-| `daten.js` | Waffen, Truppen, Maschinen, FOB, Kampagne (`KS.CAMP`), Balance (`KS.EVEN`, `KS.NACH`) |
+| `daten.js` | Waffen, Truppen, Maschinen, FOB, Kampagne (`KS.CAMP`), Balance (`KS.EVEN`, `KS.NACH`), Länge der Gefechte (`KS.TTK`) |
 | `sim.js` | Regeln, Flugverhalten, Computergegner; läuft auch ohne Bild |
 | `sprites.js` | Bildverzeichnis und Rotormaße, erzeugt |
 | `land.js` | gemalte Landschaft, Tageszeiten, Wetter |
@@ -46,6 +47,6 @@ Reines HTML und JavaScript ohne Build-Schritt.
 | `werkzeug/` | Renderer für `img/` und `sprites.js` |
 | `sw.js` | Offline-Cache; **`VERSION` bei jedem Update ändern** |
 
-Tests: `node test/gefechte.js 6` (Fraktionen gegeneinander), `node test/kampagne.js 6` (alle Einsätze).
+Tests: `node test/gefechte.js 6` (Fraktionen gegeneinander), `node test/kampagne.js 6` (alle Einsätze), `node test/einheiten.js` (jede Maschine einzeln auf Wirkung).
 
 Schriften: B612 und Saira Condensed (SIL Open Font License).
