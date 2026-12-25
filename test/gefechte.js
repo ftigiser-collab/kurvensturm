@@ -1,0 +1,5 @@
+// Testgefechte ohne Bild: node test/gefechte.js [Anzahl] [Karte] — beide Seiten steuert der Computer
+globalThis.KS = require('../daten.js'); try { require('../sprites.js') } catch (e) { } require('../sim.js');
+const N = +process.argv[2] || 6, map = process.argv[3] || 'tal', st = +(process.argv[4] || 11), R = {}; let T = 0, n = 0;
+for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) { if (a === b) continue; for (let i = 0; i < N; i++) { const D = { inc: 1, think: 2.4, sloppy: .08 }, s = new KS.Sim({ L: 300, map, wet: 'tag', mode: 'sturm', f: [a, b], deck: [KS.foeDeck(a, st, KS.MAPS[map].sea, 7), KS.foeDeck(b, st, KS.MAPS[map].sea, 7)], lv: [{ all: 2 }, { all: 2 }], bau: [Object.keys(KS.BAU), Object.keys(KS.BAU)], ai: [D, D], inc: [1, 1] }); while (!s.over && s.time < 1500) { s.step(1 / 30); s.ev.length = 0 } const w = s.over ? s.over.win ? b : a : -1; R[w] = (R[w] || 0) + 1; R['s' + (s.over ? s.over.win : 'x')] = (R['s' + (s.over ? s.over.win : 'x')] || 0) + 1; T += s.time; n++ } }
+console.log(map, 'Siege je Fraktion', R[0] || 0, R[1] || 0, R[2] || 0, 'offen', R[-1] || 0, '| links', R.s0 || 0, 'rechts', R.s1 || 0, '| Dauer', Math.round(T / n), 's');
